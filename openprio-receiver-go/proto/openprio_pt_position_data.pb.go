@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.7
 // 	protoc        v3.19.6
-// source: proto/openprio_pt_position_data.proto
+// source: openprio_pt_position_data.proto
 
 package proto
 
@@ -21,26 +21,30 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// This enum describes the status of the door of a bus.
+// This enum describes the status of the (unlocking of the) doors of the vehicle.
+// DoorOpenStatus is OPEN when the doors are open. When the doors are locked the status is CLOSED. The DoorOpenStatus is RELEASED  when the passengers can open the doors by pressing a button. If no seperate Release status is available in the vehicle, RELEASED is passed as OPEN.
 type DoorOpeningStatus int32
 
 const (
-	DoorOpeningStatus_CLOSED  DoorOpeningStatus = 0
-	DoorOpeningStatus_OPEN    DoorOpeningStatus = 1
-	DoorOpeningStatus_NO_DATA DoorOpeningStatus = 2
+	DoorOpeningStatus_DOOR_OPENING_STATUS_NO_DATA  DoorOpeningStatus = 0
+	DoorOpeningStatus_DOOR_OPENING_STATUS_CLOSED   DoorOpeningStatus = 1
+	DoorOpeningStatus_DOOR_OPENING_STATUS_OPEN     DoorOpeningStatus = 2
+	DoorOpeningStatus_DOOR_OPENING_STATUS_RELEASED DoorOpeningStatus = 3
 )
 
 // Enum value maps for DoorOpeningStatus.
 var (
 	DoorOpeningStatus_name = map[int32]string{
-		0: "CLOSED",
-		1: "OPEN",
-		2: "NO_DATA",
+		0: "DOOR_OPENING_STATUS_NO_DATA",
+		1: "DOOR_OPENING_STATUS_CLOSED",
+		2: "DOOR_OPENING_STATUS_OPEN",
+		3: "DOOR_OPENING_STATUS_RELEASED",
 	}
 	DoorOpeningStatus_value = map[string]int32{
-		"CLOSED":  0,
-		"OPEN":    1,
-		"NO_DATA": 2,
+		"DOOR_OPENING_STATUS_NO_DATA":  0,
+		"DOOR_OPENING_STATUS_CLOSED":   1,
+		"DOOR_OPENING_STATUS_OPEN":     2,
+		"DOOR_OPENING_STATUS_RELEASED": 3,
 	}
 )
 
@@ -55,11 +59,11 @@ func (x DoorOpeningStatus) String() string {
 }
 
 func (DoorOpeningStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_proto_openprio_pt_position_data_proto_enumTypes[0].Descriptor()
+	return file_openprio_pt_position_data_proto_enumTypes[0].Descriptor()
 }
 
 func (DoorOpeningStatus) Type() protoreflect.EnumType {
-	return &file_proto_openprio_pt_position_data_proto_enumTypes[0]
+	return &file_openprio_pt_position_data_proto_enumTypes[0]
 }
 
 func (x DoorOpeningStatus) Number() protoreflect.EnumNumber {
@@ -68,7 +72,165 @@ func (x DoorOpeningStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use DoorOpeningStatus.Descriptor instead.
 func (DoorOpeningStatus) EnumDescriptor() ([]byte, []int) {
-	return file_proto_openprio_pt_position_data_proto_rawDescGZIP(), []int{0}
+	return file_openprio_pt_position_data_proto_rawDescGZIP(), []int{0}
+}
+
+// This enum describes if the stop button is activated
+// indicating that passengers want tot get out at it's next stop
+type StopButtonStatus int32
+
+const (
+	StopButtonStatus_STOP_BUTTON_STATUS_NO_DATA       StopButtonStatus = 0
+	StopButtonStatus_STOP_BUTTON_STATUS_NOT_ACTIVATED StopButtonStatus = 1
+	StopButtonStatus_STOP_BUTTON_STATUS_ACTIVATED     StopButtonStatus = 2
+)
+
+// Enum value maps for StopButtonStatus.
+var (
+	StopButtonStatus_name = map[int32]string{
+		0: "STOP_BUTTON_STATUS_NO_DATA",
+		1: "STOP_BUTTON_STATUS_NOT_ACTIVATED",
+		2: "STOP_BUTTON_STATUS_ACTIVATED",
+	}
+	StopButtonStatus_value = map[string]int32{
+		"STOP_BUTTON_STATUS_NO_DATA":       0,
+		"STOP_BUTTON_STATUS_NOT_ACTIVATED": 1,
+		"STOP_BUTTON_STATUS_ACTIVATED":     2,
+	}
+)
+
+func (x StopButtonStatus) Enum() *StopButtonStatus {
+	p := new(StopButtonStatus)
+	*p = x
+	return p
+}
+
+func (x StopButtonStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (StopButtonStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_openprio_pt_position_data_proto_enumTypes[1].Descriptor()
+}
+
+func (StopButtonStatus) Type() protoreflect.EnumType {
+	return &file_openprio_pt_position_data_proto_enumTypes[1]
+}
+
+func (x StopButtonStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use StopButtonStatus.Descriptor instead.
+func (StopButtonStatus) EnumDescriptor() ([]byte, []int) {
+	return file_openprio_pt_position_data_proto_rawDescGZIP(), []int{1}
+}
+
+// This enum describes the bus/tram will pass the stop without stopping.
+// The status is used in the view area of the stop, where the driver can see that no passengers want to get on or off.
+// or the driver wants to trigger the departure standing at a TimingStop with closed Doors.
+// PASSAGE_STOP_STATUS_TRUE means that the driver triggered an action
+// PASSAGE_STOP_STATUS_UNKNOWN means that the functionality is not implemented
+// PASSAGE_STATUS_FALSE should be the default when this functionality is implemented.
+type PassageStopStatus int32
+
+const (
+	PassageStopStatus_PASSAGE_STOP_STATUS_UNKNOWN PassageStopStatus = 0
+	PassageStopStatus_PASSAGE_STOP_STATUS_FALSE   PassageStopStatus = 1
+	PassageStopStatus_PASSAGE_STOP_STATUS_TRUE    PassageStopStatus = 2
+)
+
+// Enum value maps for PassageStopStatus.
+var (
+	PassageStopStatus_name = map[int32]string{
+		0: "PASSAGE_STOP_STATUS_UNKNOWN",
+		1: "PASSAGE_STOP_STATUS_FALSE",
+		2: "PASSAGE_STOP_STATUS_TRUE",
+	}
+	PassageStopStatus_value = map[string]int32{
+		"PASSAGE_STOP_STATUS_UNKNOWN": 0,
+		"PASSAGE_STOP_STATUS_FALSE":   1,
+		"PASSAGE_STOP_STATUS_TRUE":    2,
+	}
+)
+
+func (x PassageStopStatus) Enum() *PassageStopStatus {
+	p := new(PassageStopStatus)
+	*p = x
+	return p
+}
+
+func (x PassageStopStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (PassageStopStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_openprio_pt_position_data_proto_enumTypes[2].Descriptor()
+}
+
+func (PassageStopStatus) Type() protoreflect.EnumType {
+	return &file_openprio_pt_position_data_proto_enumTypes[2]
+}
+
+func (x PassageStopStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use PassageStopStatus.Descriptor instead.
+func (PassageStopStatus) EnumDescriptor() ([]byte, []int) {
+	return file_openprio_pt_position_data_proto_rawDescGZIP(), []int{2}
+}
+
+// This enum describes which side of a 2-direction rail vehicle is in front.
+// If a vehicle can only travel in one direction or if the information is unknown
+// UNDEFINED should be specified.
+type DrivingDirection int32
+
+const (
+	DrivingDirection_UNDEFINED DrivingDirection = 0
+	DrivingDirection_A_SIDE    DrivingDirection = 1
+	DrivingDirection_B_SIDE    DrivingDirection = 2
+)
+
+// Enum value maps for DrivingDirection.
+var (
+	DrivingDirection_name = map[int32]string{
+		0: "UNDEFINED",
+		1: "A_SIDE",
+		2: "B_SIDE",
+	}
+	DrivingDirection_value = map[string]int32{
+		"UNDEFINED": 0,
+		"A_SIDE":    1,
+		"B_SIDE":    2,
+	}
+)
+
+func (x DrivingDirection) Enum() *DrivingDirection {
+	p := new(DrivingDirection)
+	*p = x
+	return p
+}
+
+func (x DrivingDirection) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (DrivingDirection) Descriptor() protoreflect.EnumDescriptor {
+	return file_openprio_pt_position_data_proto_enumTypes[3].Descriptor()
+}
+
+func (DrivingDirection) Type() protoreflect.EnumType {
+	return &file_openprio_pt_position_data_proto_enumTypes[3]
+}
+
+func (x DrivingDirection) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use DrivingDirection.Descriptor instead.
+func (DrivingDirection) EnumDescriptor() ([]byte, []int) {
+	return file_openprio_pt_position_data_proto_rawDescGZIP(), []int{3}
 }
 
 // Message that vehicle sends every second.
@@ -78,13 +240,15 @@ type LocationMessage struct {
 	Position          *Position              `protobuf:"bytes,2,opt,name=position,proto3" json:"position,omitempty"`
 	Timestamp         int64                  `protobuf:"varint,3,opt,name=timestamp,proto3" json:"timestamp,omitempty"` // milliseconds since epoch
 	DoorStatus        DoorOpeningStatus      `protobuf:"varint,4,opt,name=door_status,json=doorStatus,proto3,enum=DoorOpeningStatus" json:"door_status,omitempty"`
+	StopButtonStatus  StopButtonStatus       `protobuf:"varint,5,opt,name=stop_button_status,json=stopButtonStatus,proto3,enum=StopButtonStatus" json:"stop_button_status,omitempty"`
+	PassageStopStatus PassageStopStatus      `protobuf:"varint,6,opt,name=passage_stop_status,json=passageStopStatus,proto3,enum=PassageStopStatus" json:"passage_stop_status,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
 
 func (x *LocationMessage) Reset() {
 	*x = LocationMessage{}
-	mi := &file_proto_openprio_pt_position_data_proto_msgTypes[0]
+	mi := &file_openprio_pt_position_data_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -96,7 +260,7 @@ func (x *LocationMessage) String() string {
 func (*LocationMessage) ProtoMessage() {}
 
 func (x *LocationMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_openprio_pt_position_data_proto_msgTypes[0]
+	mi := &file_openprio_pt_position_data_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -109,7 +273,7 @@ func (x *LocationMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LocationMessage.ProtoReflect.Descriptor instead.
 func (*LocationMessage) Descriptor() ([]byte, []int) {
-	return file_proto_openprio_pt_position_data_proto_rawDescGZIP(), []int{0}
+	return file_openprio_pt_position_data_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *LocationMessage) GetVehicleDescriptor() *VehicleDescriptor {
@@ -137,23 +301,44 @@ func (x *LocationMessage) GetDoorStatus() DoorOpeningStatus {
 	if x != nil {
 		return x.DoorStatus
 	}
-	return DoorOpeningStatus_CLOSED
+	return DoorOpeningStatus_DOOR_OPENING_STATUS_NO_DATA
+}
+
+func (x *LocationMessage) GetStopButtonStatus() StopButtonStatus {
+	if x != nil {
+		return x.StopButtonStatus
+	}
+	return StopButtonStatus_STOP_BUTTON_STATUS_NO_DATA
+}
+
+func (x *LocationMessage) GetPassageStopStatus() PassageStopStatus {
+	if x != nil {
+		return x.PassageStopStatus
+	}
+	return PassageStopStatus_PASSAGE_STOP_STATUS_UNKNOWN
 }
 
 type Position struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Latitude      float32                `protobuf:"fixed32,1,opt,name=latitude,proto3" json:"latitude,omitempty"`   // WGS 84
-	Longitude     float32                `protobuf:"fixed32,2,opt,name=longitude,proto3" json:"longitude,omitempty"` // WGS 84
-	Accuracy      float32                `protobuf:"fixed32,3,opt,name=accuracy,proto3" json:"accuracy,omitempty"`
-	Speed         float32                `protobuf:"fixed32,4,opt,name=speed,proto3" json:"speed,omitempty"`     // speed in m/s
-	Bearing       float32                `protobuf:"fixed32,5,opt,name=bearing,proto3" json:"bearing,omitempty"` // bearing in degrees
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Latitude  float32                `protobuf:"fixed32,1,opt,name=latitude,proto3" json:"latitude,omitempty"`   // WGS 84
+	Longitude float32                `protobuf:"fixed32,2,opt,name=longitude,proto3" json:"longitude,omitempty"` // WGS 84
+	Speed     float32                `protobuf:"fixed32,4,opt,name=speed,proto3" json:"speed,omitempty"`         // speed in m/s
+	Bearing   float32                `protobuf:"fixed32,5,opt,name=bearing,proto3" json:"bearing,omitempty"`     // bearing in degrees
+	// the odometer is always used relatively,
+	// the odometer may be either the total distance a vehicle has traveled during its lifetime,
+	// today or during the current trip (resetting more often is not allowed)
+	Odometer int64 `protobuf:"varint,6,opt,name=odometer,proto3" json:"odometer,omitempty"` // in meters
+	// At least one of accuracy, hdop or number_of_received_satellites is required.
+	Accuracy                   float32 `protobuf:"fixed32,3,opt,name=accuracy,proto3" json:"accuracy,omitempty"`                                                                          // in m optional, value 0.0 is interpreted as not provided.
+	Hdop                       float32 `protobuf:"fixed32,7,opt,name=hdop,proto3" json:"hdop,omitempty"`                                                                                  // horizontal dilution of precision. https://en.m.wikipedia.org/wiki/Dilution_of_precision_(navigation), optional, value 0.0 is interpreted as not provided.
+	NumberOfReceivedSatellites int32   `protobuf:"varint,8,opt,name=number_of_received_satellites,json=numberOfReceivedSatellites,proto3" json:"number_of_received_satellites,omitempty"` // number of received GPS satellites, optional, value -1 should be used when unknown/not available.
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
 }
 
 func (x *Position) Reset() {
 	*x = Position{}
-	mi := &file_proto_openprio_pt_position_data_proto_msgTypes[1]
+	mi := &file_openprio_pt_position_data_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -165,7 +350,7 @@ func (x *Position) String() string {
 func (*Position) ProtoMessage() {}
 
 func (x *Position) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_openprio_pt_position_data_proto_msgTypes[1]
+	mi := &file_openprio_pt_position_data_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -178,7 +363,7 @@ func (x *Position) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Position.ProtoReflect.Descriptor instead.
 func (*Position) Descriptor() ([]byte, []int) {
-	return file_proto_openprio_pt_position_data_proto_rawDescGZIP(), []int{1}
+	return file_openprio_pt_position_data_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *Position) GetLatitude() float32 {
@@ -191,13 +376,6 @@ func (x *Position) GetLatitude() float32 {
 func (x *Position) GetLongitude() float32 {
 	if x != nil {
 		return x.Longitude
-	}
-	return 0
-}
-
-func (x *Position) GetAccuracy() float32 {
-	if x != nil {
-		return x.Accuracy
 	}
 	return 0
 }
@@ -216,6 +394,34 @@ func (x *Position) GetBearing() float32 {
 	return 0
 }
 
+func (x *Position) GetOdometer() int64 {
+	if x != nil {
+		return x.Odometer
+	}
+	return 0
+}
+
+func (x *Position) GetAccuracy() float32 {
+	if x != nil {
+		return x.Accuracy
+	}
+	return 0
+}
+
+func (x *Position) GetHdop() float32 {
+	if x != nil {
+		return x.Hdop
+	}
+	return 0
+}
+
+func (x *Position) GetNumberOfReceivedSatellites() int32 {
+	if x != nil {
+		return x.NumberOfReceivedSatellites
+	}
+	return 0
+}
+
 // Fields to identify vehicle
 type VehicleDescriptor struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -223,13 +429,20 @@ type VehicleDescriptor struct {
 	// One of block_code and vehicle_number is required
 	BlockCode     int32 `protobuf:"varint,2,opt,name=block_code,json=blockCode,proto3" json:"block_code,omitempty"`
 	VehicleNumber int32 `protobuf:"varint,3,opt,name=vehicle_number,json=vehicleNumber,proto3" json:"vehicle_number,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// Optional, only relevant for vehicles that can run in two directions.
+	DrivingDirection DrivingDirection `protobuf:"varint,5,opt,name=driving_direction,json=drivingDirection,proto3,enum=DrivingDirection" json:"driving_direction,omitempty"`
+	// Optional, vehicles can drive coupled, this value is used to represent the number of units that are combined.
+	// For a single tram this is one, for two trams combined this value is two.
+	// When this information is unknown or a a vehicle can't be coupled 0 should be filled in.
+	NumberOfVehiclesCoupled int32              `protobuf:"varint,6,opt,name=number_of_vehicles_coupled,json=numberOfVehiclesCoupled,proto3" json:"number_of_vehicles_coupled,omitempty"`
+	JourneyDescriptor       *JourneyDescriptor `protobuf:"bytes,4,opt,name=journey_descriptor,json=journeyDescriptor,proto3" json:"journey_descriptor,omitempty"` // optional
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
 }
 
 func (x *VehicleDescriptor) Reset() {
 	*x = VehicleDescriptor{}
-	mi := &file_proto_openprio_pt_position_data_proto_msgTypes[2]
+	mi := &file_openprio_pt_position_data_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -241,7 +454,7 @@ func (x *VehicleDescriptor) String() string {
 func (*VehicleDescriptor) ProtoMessage() {}
 
 func (x *VehicleDescriptor) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_openprio_pt_position_data_proto_msgTypes[2]
+	mi := &file_openprio_pt_position_data_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -254,7 +467,7 @@ func (x *VehicleDescriptor) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VehicleDescriptor.ProtoReflect.Descriptor instead.
 func (*VehicleDescriptor) Descriptor() ([]byte, []int) {
-	return file_proto_openprio_pt_position_data_proto_rawDescGZIP(), []int{2}
+	return file_openprio_pt_position_data_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *VehicleDescriptor) GetDataOwnerCode() string {
@@ -278,86 +491,209 @@ func (x *VehicleDescriptor) GetVehicleNumber() int32 {
 	return 0
 }
 
-var File_proto_openprio_pt_position_data_proto protoreflect.FileDescriptor
+func (x *VehicleDescriptor) GetDrivingDirection() DrivingDirection {
+	if x != nil {
+		return x.DrivingDirection
+	}
+	return DrivingDirection_UNDEFINED
+}
 
-const file_proto_openprio_pt_position_data_proto_rawDesc = "" +
+func (x *VehicleDescriptor) GetNumberOfVehiclesCoupled() int32 {
+	if x != nil {
+		return x.NumberOfVehiclesCoupled
+	}
+	return 0
+}
+
+func (x *VehicleDescriptor) GetJourneyDescriptor() *JourneyDescriptor {
+	if x != nil {
+		return x.JourneyDescriptor
+	}
+	return nil
+}
+
+// JourneyDescriptor are optional parameters to describe a journey
+// When JourneyDescriptor data is filled OpenPrio data can be combined with a static timetable without the use of
+// other realtime sources like for example KV6 or SIRI-VM (those are used to link the vehicle_number / block_code with a journey_number).
+// To fill in the JourneyDescriptor you need more inteligence in the system that creates the OpenPrio data, because the system
+// should be aware what Journey the vehicle is running on.
+// If you want to use journey_descriptor you need to fill in all the parameters within the JourneyDescriptor.
+type JourneyDescriptor struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	JourneyNumber int32                  `protobuf:"varint,1,opt,name=journey_number,json=journeyNumber,proto3" json:"journey_number,omitempty"`
+	// Unique line number within a data_owner (operator).
+	LinePlanningNumber string `protobuf:"bytes,2,opt,name=line_planning_number,json=linePlanningNumber,proto3" json:"line_planning_number,omitempty"`
+	// The operating_day this journey is scheduled, be aware this is not necessarily the current date.
+	OperatingDay  string `protobuf:"bytes,3,opt,name=operating_day,json=operatingDay,proto3" json:"operating_day,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *JourneyDescriptor) Reset() {
+	*x = JourneyDescriptor{}
+	mi := &file_openprio_pt_position_data_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *JourneyDescriptor) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*JourneyDescriptor) ProtoMessage() {}
+
+func (x *JourneyDescriptor) ProtoReflect() protoreflect.Message {
+	mi := &file_openprio_pt_position_data_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use JourneyDescriptor.ProtoReflect.Descriptor instead.
+func (*JourneyDescriptor) Descriptor() ([]byte, []int) {
+	return file_openprio_pt_position_data_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *JourneyDescriptor) GetJourneyNumber() int32 {
+	if x != nil {
+		return x.JourneyNumber
+	}
+	return 0
+}
+
+func (x *JourneyDescriptor) GetLinePlanningNumber() string {
+	if x != nil {
+		return x.LinePlanningNumber
+	}
+	return ""
+}
+
+func (x *JourneyDescriptor) GetOperatingDay() string {
+	if x != nil {
+		return x.OperatingDay
+	}
+	return ""
+}
+
+var File_openprio_pt_position_data_proto protoreflect.FileDescriptor
+
+const file_openprio_pt_position_data_proto_rawDesc = "" +
 	"\n" +
-	"%proto/openprio_pt_position_data.proto\"\xce\x01\n" +
+	"\x1fopenprio_pt_position_data.proto\"\xd3\x02\n" +
 	"\x0fLocationMessage\x12A\n" +
 	"\x12vehicle_descriptor\x18\x01 \x01(\v2\x12.VehicleDescriptorR\x11vehicleDescriptor\x12%\n" +
 	"\bposition\x18\x02 \x01(\v2\t.PositionR\bposition\x12\x1c\n" +
 	"\ttimestamp\x18\x03 \x01(\x03R\ttimestamp\x123\n" +
 	"\vdoor_status\x18\x04 \x01(\x0e2\x12.DoorOpeningStatusR\n" +
-	"doorStatus\"\x90\x01\n" +
+	"doorStatus\x12?\n" +
+	"\x12stop_button_status\x18\x05 \x01(\x0e2\x11.StopButtonStatusR\x10stopButtonStatus\x12B\n" +
+	"\x13passage_stop_status\x18\x06 \x01(\x0e2\x12.PassageStopStatusR\x11passageStopStatus\"\x83\x02\n" +
 	"\bPosition\x12\x1a\n" +
 	"\blatitude\x18\x01 \x01(\x02R\blatitude\x12\x1c\n" +
-	"\tlongitude\x18\x02 \x01(\x02R\tlongitude\x12\x1a\n" +
-	"\baccuracy\x18\x03 \x01(\x02R\baccuracy\x12\x14\n" +
+	"\tlongitude\x18\x02 \x01(\x02R\tlongitude\x12\x14\n" +
 	"\x05speed\x18\x04 \x01(\x02R\x05speed\x12\x18\n" +
-	"\abearing\x18\x05 \x01(\x02R\abearing\"\x81\x01\n" +
+	"\abearing\x18\x05 \x01(\x02R\abearing\x12\x1a\n" +
+	"\bodometer\x18\x06 \x01(\x03R\bodometer\x12\x1a\n" +
+	"\baccuracy\x18\x03 \x01(\x02R\baccuracy\x12\x12\n" +
+	"\x04hdop\x18\a \x01(\x02R\x04hdop\x12A\n" +
+	"\x1dnumber_of_received_satellites\x18\b \x01(\x05R\x1anumberOfReceivedSatellites\"\xc1\x02\n" +
 	"\x11VehicleDescriptor\x12&\n" +
 	"\x0fdata_owner_code\x18\x01 \x01(\tR\rdataOwnerCode\x12\x1d\n" +
 	"\n" +
 	"block_code\x18\x02 \x01(\x05R\tblockCode\x12%\n" +
-	"\x0evehicle_number\x18\x03 \x01(\x05R\rvehicleNumber*6\n" +
-	"\x11DoorOpeningStatus\x12\n" +
+	"\x0evehicle_number\x18\x03 \x01(\x05R\rvehicleNumber\x12>\n" +
+	"\x11driving_direction\x18\x05 \x01(\x0e2\x11.DrivingDirectionR\x10drivingDirection\x12;\n" +
+	"\x1anumber_of_vehicles_coupled\x18\x06 \x01(\x05R\x17numberOfVehiclesCoupled\x12A\n" +
+	"\x12journey_descriptor\x18\x04 \x01(\v2\x12.JourneyDescriptorR\x11journeyDescriptor\"\x91\x01\n" +
+	"\x11JourneyDescriptor\x12%\n" +
+	"\x0ejourney_number\x18\x01 \x01(\x05R\rjourneyNumber\x120\n" +
+	"\x14line_planning_number\x18\x02 \x01(\tR\x12linePlanningNumber\x12#\n" +
+	"\roperating_day\x18\x03 \x01(\tR\foperatingDay*\x94\x01\n" +
+	"\x11DoorOpeningStatus\x12\x1f\n" +
+	"\x1bDOOR_OPENING_STATUS_NO_DATA\x10\x00\x12\x1e\n" +
+	"\x1aDOOR_OPENING_STATUS_CLOSED\x10\x01\x12\x1c\n" +
+	"\x18DOOR_OPENING_STATUS_OPEN\x10\x02\x12 \n" +
+	"\x1cDOOR_OPENING_STATUS_RELEASED\x10\x03*z\n" +
+	"\x10StopButtonStatus\x12\x1e\n" +
+	"\x1aSTOP_BUTTON_STATUS_NO_DATA\x10\x00\x12$\n" +
+	" STOP_BUTTON_STATUS_NOT_ACTIVATED\x10\x01\x12 \n" +
+	"\x1cSTOP_BUTTON_STATUS_ACTIVATED\x10\x02*q\n" +
+	"\x11PassageStopStatus\x12\x1f\n" +
+	"\x1bPASSAGE_STOP_STATUS_UNKNOWN\x10\x00\x12\x1d\n" +
+	"\x19PASSAGE_STOP_STATUS_FALSE\x10\x01\x12\x1c\n" +
+	"\x18PASSAGE_STOP_STATUS_TRUE\x10\x02*9\n" +
+	"\x10DrivingDirection\x12\r\n" +
+	"\tUNDEFINED\x10\x00\x12\n" +
 	"\n" +
-	"\x06CLOSED\x10\x00\x12\b\n" +
-	"\x04OPEN\x10\x01\x12\v\n" +
-	"\aNO_DATA\x10\x02B0Z.github.com/openprio/openprio-receiver-go/protob\x06proto3"
+	"\x06A_SIDE\x10\x01\x12\n" +
+	"\n" +
+	"\x06B_SIDE\x10\x02B0Z.github.com/openprio/openprio-receiver-go/protob\x06proto3"
 
 var (
-	file_proto_openprio_pt_position_data_proto_rawDescOnce sync.Once
-	file_proto_openprio_pt_position_data_proto_rawDescData []byte
+	file_openprio_pt_position_data_proto_rawDescOnce sync.Once
+	file_openprio_pt_position_data_proto_rawDescData []byte
 )
 
-func file_proto_openprio_pt_position_data_proto_rawDescGZIP() []byte {
-	file_proto_openprio_pt_position_data_proto_rawDescOnce.Do(func() {
-		file_proto_openprio_pt_position_data_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_proto_openprio_pt_position_data_proto_rawDesc), len(file_proto_openprio_pt_position_data_proto_rawDesc)))
+func file_openprio_pt_position_data_proto_rawDescGZIP() []byte {
+	file_openprio_pt_position_data_proto_rawDescOnce.Do(func() {
+		file_openprio_pt_position_data_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_openprio_pt_position_data_proto_rawDesc), len(file_openprio_pt_position_data_proto_rawDesc)))
 	})
-	return file_proto_openprio_pt_position_data_proto_rawDescData
+	return file_openprio_pt_position_data_proto_rawDescData
 }
 
-var file_proto_openprio_pt_position_data_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_proto_openprio_pt_position_data_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_proto_openprio_pt_position_data_proto_goTypes = []any{
+var file_openprio_pt_position_data_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var file_openprio_pt_position_data_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_openprio_pt_position_data_proto_goTypes = []any{
 	(DoorOpeningStatus)(0),    // 0: DoorOpeningStatus
-	(*LocationMessage)(nil),   // 1: LocationMessage
-	(*Position)(nil),          // 2: Position
-	(*VehicleDescriptor)(nil), // 3: VehicleDescriptor
+	(StopButtonStatus)(0),     // 1: StopButtonStatus
+	(PassageStopStatus)(0),    // 2: PassageStopStatus
+	(DrivingDirection)(0),     // 3: DrivingDirection
+	(*LocationMessage)(nil),   // 4: LocationMessage
+	(*Position)(nil),          // 5: Position
+	(*VehicleDescriptor)(nil), // 6: VehicleDescriptor
+	(*JourneyDescriptor)(nil), // 7: JourneyDescriptor
 }
-var file_proto_openprio_pt_position_data_proto_depIdxs = []int32{
-	3, // 0: LocationMessage.vehicle_descriptor:type_name -> VehicleDescriptor
-	2, // 1: LocationMessage.position:type_name -> Position
+var file_openprio_pt_position_data_proto_depIdxs = []int32{
+	6, // 0: LocationMessage.vehicle_descriptor:type_name -> VehicleDescriptor
+	5, // 1: LocationMessage.position:type_name -> Position
 	0, // 2: LocationMessage.door_status:type_name -> DoorOpeningStatus
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	1, // 3: LocationMessage.stop_button_status:type_name -> StopButtonStatus
+	2, // 4: LocationMessage.passage_stop_status:type_name -> PassageStopStatus
+	3, // 5: VehicleDescriptor.driving_direction:type_name -> DrivingDirection
+	7, // 6: VehicleDescriptor.journey_descriptor:type_name -> JourneyDescriptor
+	7, // [7:7] is the sub-list for method output_type
+	7, // [7:7] is the sub-list for method input_type
+	7, // [7:7] is the sub-list for extension type_name
+	7, // [7:7] is the sub-list for extension extendee
+	0, // [0:7] is the sub-list for field type_name
 }
 
-func init() { file_proto_openprio_pt_position_data_proto_init() }
-func file_proto_openprio_pt_position_data_proto_init() {
-	if File_proto_openprio_pt_position_data_proto != nil {
+func init() { file_openprio_pt_position_data_proto_init() }
+func file_openprio_pt_position_data_proto_init() {
+	if File_openprio_pt_position_data_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_openprio_pt_position_data_proto_rawDesc), len(file_proto_openprio_pt_position_data_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   3,
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_openprio_pt_position_data_proto_rawDesc), len(file_openprio_pt_position_data_proto_rawDesc)),
+			NumEnums:      4,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
-		GoTypes:           file_proto_openprio_pt_position_data_proto_goTypes,
-		DependencyIndexes: file_proto_openprio_pt_position_data_proto_depIdxs,
-		EnumInfos:         file_proto_openprio_pt_position_data_proto_enumTypes,
-		MessageInfos:      file_proto_openprio_pt_position_data_proto_msgTypes,
+		GoTypes:           file_openprio_pt_position_data_proto_goTypes,
+		DependencyIndexes: file_openprio_pt_position_data_proto_depIdxs,
+		EnumInfos:         file_openprio_pt_position_data_proto_enumTypes,
+		MessageInfos:      file_openprio_pt_position_data_proto_msgTypes,
 	}.Build()
-	File_proto_openprio_pt_position_data_proto = out.File
-	file_proto_openprio_pt_position_data_proto_goTypes = nil
-	file_proto_openprio_pt_position_data_proto_depIdxs = nil
+	File_openprio_pt_position_data_proto = out.File
+	file_openprio_pt_position_data_proto_goTypes = nil
+	file_openprio_pt_position_data_proto_depIdxs = nil
 }
